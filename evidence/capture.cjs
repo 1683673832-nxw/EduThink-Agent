@@ -5,6 +5,7 @@ const fs=require('node:fs'); // 导入文件工具。
  const page=await browser.newPage({viewport:{width:1440,height:1000}}); // 设置桌面视口。
  const checks=[]; // 初始化真实结果列表。
  await page.goto('http://127.0.0.1:5174'); // 打开实际应用。
+ await page.getByRole('button',{name:'学生工作台',exact:true}).click(); // 从新版学习首页进入原回答工作台。
  await page.screenshot({path:__dirname+'/E01-主页.png',fullPage:true}); // 保存运行截图。
  await page.getByRole('button',{name:'运行工具并分析回答'}).click(); // 检查空输入。
  checks.push({test:'空回答',passed:await page.getByRole('alert').isVisible()}); // 记录结果。

@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import LearningHub from './LearningHub.vue' // 引入新增学习平台。
 import {computed,ref} from 'vue' // 导入响应式功能。
 import {games,knowledge,solve,run,readRecords,writeRecords,clearRecords,type RecordItem} from './adapters/game' // 导入真实工具。
+const page=ref('hub') // 保存学习平台与原工作台的页面状态。
 const selected=ref(0),answer=ref(''),error=ref(''),teacher=ref(false),fail=ref(false) // 初始化页面状态。
 const game=computed(()=>games[selected.value]) // 选择教学案例。
 const result=computed(()=>solve(game.value.matrix)) // 调用确定性计算。
@@ -21,9 +23,10 @@ function download(){const url=URL.createObjectURL(new Blob([JSON.stringify(recor
 </script>
 <template>
   <!-- 导航说明项目身份和操作入口。 -->
-  <header><b>启思<small>情境决策学习助手</small></b><nav><button @click="teacher=false">学生工作台</button><button @click="teacher=true">教师复核</button></nav></header>
+  <header><b>启思<small>情境决策学习助手</small></b><nav><button @click="page='hub'">学习空间</button><button @click="page='workbench';teacher=false">学生工作台</button><button @click="page='workbench';teacher=true">教师复核</button></nav></header>
   <!-- 以收益矩阵和学生解释为中心呈现任务。 -->
-  <main><div class="intro"><div><p>教学演示 · 本地数据 · 规则基线</p><h1>好的选择，也需要好的理由。</h1><p>比较收益，检查单方偏离，再审视自己的解释。</p></div><span>真实工具计算<br>未调用外部大模型</span></div><p v-if="error" role="alert" class="error">{{error}}</p>
+  <LearningHub v-if="page==='hub'" @open="page='workbench';teacher=false" /> <!-- 展示新增学习平台。 -->
+  <main v-else><div class="intro"><div><p>教学演示 · 本地数据 · 规则基线</p><h1>好的选择，也需要好的理由。</h1><p>比较收益，检查单方偏离，再审视自己的解释。</p></div><span>真实工具计算<br>未调用外部大模型</span></div><p v-if="error" role="alert" class="error">{{error}}</p>
     <!-- 学生工作台允许切换三类案例并运行完整任务。 -->
     <section v-if="!teacher" class="workspace"><div><label for="case">选择教学案例</label><select id="case" v-model="selected" @change="change"><option v-for="(g,i) in games" :key="g.id" :value="i">{{g.title}}</option></select><h2>{{game.title}}</h2><p>{{game.description}}</p><table><caption>收益矩阵：每格依次为甲、乙收益</caption><thead><tr><th>甲 ＼ 乙</th><th v-for="s in game.strategies" :key="s">{{s}}</th></tr></thead><tbody><tr v-for="(row,i) in game.matrix" :key="i"><th>{{game.strategies[i]}}</th><td v-for="(cell,j) in row" :key="j" :class="{equilibrium:result.cells[i*2+j].bestA&&result.cells[i*2+j].bestB}"><strong>{{cell[0]}}，{{cell[1]}}</strong><small>{{result.cells[i*2+j].bestA?'甲的最优回应':''}}</small><small>{{result.cells[i*2+j].bestB?'乙的最优回应':''}}</small></td></tr></tbody></table><b>纯策略均衡：{{result.equilibria.length}} 个</b><p>{{result.equilibria.length?'双方最优回应重合的格子已标出。':'未找到纯策略均衡，不排除混合策略均衡。'}}</p><p>最高总收益：{{result.optimal[0].total}}。本例约定收益可相加。</p></div><div><h2>你的判断是什么？</h2><p>哪些组合是均衡？总收益最高的组合一定稳定吗？请用收益变化说明理由。</p><label for="answer">策略判断与理由</label><textarea id="answer" v-model="answer" maxlength="3000" rows="7" placeholder="例如：双方合作总收益最高，但甲可以通过单独改变策略获得更多收益……"></textarea><small>{{answer.length}} / 3000 字</small><label class="check"><input type="checkbox" v-model="fail">模拟计算工具失败（异常验收）</label><button class="primary" @click="submit">运行工具并分析回答</button><article v-if="latest" class="feedback"><h3>反馈与证据</h3><blockquote>{{latest.quote}}</blockquote><p>{{latest.feedback}}</p><small>原文仅作为复核线索，不自动评价成绩。</small><details><summary>查看真实执行记录</summary><p>任务：{{latest.id}}</p><p v-for="log in latest.logs" :key="log.stage">{{log.stage}}：{{log.status}}，{{log.durationMs.toFixed(2)}} 毫秒</p><p>知识引用：{{latest.knowledgeIds.join('、')}}</p></details></article></div></section>
     <!-- 教师界面支持导出和人工复核。 -->
@@ -34,9 +37,9 @@ function download(){const url=URL.createObjectURL(new Blob([JSON.stringify(recor
 </template>
 <style>
 *{box-sizing:border-box} /* 统一尺寸计算。 */
-body{margin:0;background:#f1f5fa;color:#172f4b;font-family:'Microsoft YaHei',sans-serif;font-size:16px;line-height:1.7} /* 定义学习界面的基本字体和配色。 */
-header{background:#183751;color:white;padding:20px 5%;display:flex;justify-content:space-between;align-items:center;gap:20px}header b{font-size:24px}small{display:block;font-size:13px;font-weight:normal}nav{display:flex;gap:10px} /* 设置顶部导航。 */
-button,select,textarea{font:inherit}button{cursor:pointer;border:1px solid #9bb2c8;border-radius:6px;padding:9px 16px;background:white;color:#173e61}button:hover{background:#dceaf7} /* 统一按钮交互。 */
+body{margin:0;background:#f8f7fc;color:#172f4b;font-family:'Microsoft YaHei',sans-serif;font-size:16px;line-height:1.7} /* 定义学习界面的基本字体和配色。 */
+header{background:white;color:#4c4194;padding:20px 5%;display:flex;justify-content:space-between;align-items:center;gap:20px}header b{font-size:24px}small{display:block;font-size:13px;font-weight:normal}nav{display:flex;gap:10px} /* 设置顶部导航。 */
+button,select,textarea{font:inherit}button{cursor:pointer;border:1px solid #9bb2c8;border-radius:10px;padding:9px 16px;background:white;color:#173e61}button:hover{background:#dceaf7} /* 统一按钮交互。 */
 main{max-width:1320px;margin:auto;padding:30px 32px}.intro{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}h1{font-size:36px;margin:8px 0;font-family:'SimSun',serif}h2{font-size:23px}h3{font-size:18px}.intro span{border-left:3px solid #477899;padding:10px 20px;font-size:14px} /* 建立信息层次。 */
 .workspace{display:grid;grid-template-columns:1fr 1fr;background:white;border:1px solid #c7d5e4;border-radius:12px;overflow:hidden}.workspace>div{padding:28px}.workspace>div:first-child{border-right:1px solid #d6e0ea} /* 并排展示计算与思考。 */
 select,textarea{width:100%;border:1px solid #a8bccd;border-radius:6px;padding:10px;background:white;color:#172f4b}textarea{resize:vertical}label{display:block;font-weight:bold;margin-bottom:8px}.check{font-size:14px;font-weight:normal;margin-top:15px}.primary{display:block;width:100%;background:#205a85;color:white;margin-top:18px} /* 设置输入与主操作。 */

@@ -1,0 +1,49 @@
+{
+  "checks": [
+    {
+      "test": "空选择提示",
+      "passed": true
+    },
+    {
+      "test": "错误答案解析",
+      "passed": true
+    },
+    {
+      "test": "错题记录出现",
+      "passed": true
+    },
+    {
+      "test": "刷新保留两次尝试且移出错题",
+      "passed": true
+    },
+    {
+      "test": "导出档案",
+      "passed": true
+    },
+    {
+      "test": "矩阵编辑联动四个均衡",
+      "passed": true
+    },
+    {
+      "test": "空收益拒绝计算",
+      "passed": true
+    },
+    {
+      "test": "重置恢复唯一均衡",
+      "passed": true
+    },
+    {
+      "test": "四个页面手机无溢出",
+      "passed": true
+    },
+    {
+      "test": "原回答工作台正常",
+      "passed": true
+    },
+    {
+      "test": "无页面运行异常",
+      "passed": true
+    }
+  ],
+  "errors": []
+}
