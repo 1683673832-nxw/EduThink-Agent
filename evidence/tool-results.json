@@ -1,0 +1,138 @@
+[
+  {
+    "id": "fb1a969a-b06d-410e-a19b-189fa8ae6d1a",
+    "createdAt": "2026-11-30T12:34:39.202Z",
+    "game": {
+      "id": "prisoner",
+      "title": "小组合作中的选择",
+      "description": "单次同时决策，无沟通与额外约束；双方分别最大化自己的收益。",
+      "strategies": [
+        "合作",
+        "背叛"
+      ],
+      "matrix": [
+        [
+          [
+            3,
+            3
+          ],
+          [
+            0,
+            5
+          ]
+        ],
+        [
+          [
+            5,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      ]
+    },
+    "answer": "我认为双方合作是均衡，因为总收益最高。",
+    "mode": "确定性工具与规则引导，未调用外部大模型",
+    "feedback": "计算工具找到的纯策略纳什均衡：甲背叛、乙背叛。请对照你的解释，分别固定对方策略，比较自己改变策略前后的收益。总收益最大与均衡是不同的判定条件。",
+    "quote": "我认为双方合作是均衡，因为总收益最高",
+    "knowledgeIds": [
+      "K01",
+      "K02",
+      "K03"
+    ],
+    "result": {
+      "cells": [
+        {
+          "row": 0,
+          "col": 0,
+          "payoff": [
+            3,
+            3
+          ],
+          "total": 6,
+          "bestA": false,
+          "bestB": false
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "payoff": [
+            0,
+            5
+          ],
+          "total": 5,
+          "bestA": false,
+          "bestB": true
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "payoff": [
+            5,
+            0
+          ],
+          "total": 5,
+          "bestA": true,
+          "bestB": false
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "payoff": [
+            1,
+            1
+          ],
+          "total": 2,
+          "bestA": true,
+          "bestB": true
+        }
+      ],
+      "equilibria": [
+        {
+          "row": 1,
+          "col": 1,
+          "payoff": [
+            1,
+            1
+          ],
+          "total": 2,
+          "bestA": true,
+          "bestB": true
+        }
+      ],
+      "optimal": [
+        {
+          "row": 0,
+          "col": 0,
+          "payoff": [
+            3,
+            3
+          ],
+          "total": 6,
+          "bestA": false,
+          "bestB": false
+        }
+      ]
+    },
+    "logs": [
+      {
+        "stage": "矩阵求解",
+        "status": "成功",
+        "durationMs": 0
+      },
+      {
+        "stage": "本地知识检索",
+        "status": "成功",
+        "durationMs": 0
+      },
+      {
+        "stage": "证据与输出校验",
+        "status": "成功",
+        "durationMs": 0
+      }
+    ],
+    "review": "待人工复核"
+  }
+]
