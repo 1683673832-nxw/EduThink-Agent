@@ -1,0 +1,57 @@
+{
+  "checks": [
+    {
+      "test": "动画期间禁止重复行动",
+      "passed": true
+    },
+    {
+      "test": "首轮回应型伙伴合作",
+      "passed": true
+    },
+    {
+      "test": "第二轮回应上一轮行为",
+      "passed": true
+    },
+    {
+      "test": "功能切换保留已完成回合",
+      "passed": true
+    },
+    {
+      "test": "更换伙伴清空当前局",
+      "passed": true
+    },
+    {
+      "test": "八轮结束且总分正确",
+      "passed": true
+    },
+    {
+      "test": "回合记录导出",
+      "passed": true
+    },
+    {
+      "test": "手动演示定位甲的改变",
+      "passed": true
+    },
+    {
+      "test": "自动演示可暂停",
+      "passed": true
+    },
+    {
+      "test": "重播恢复初始解释",
+      "passed": true
+    },
+    {
+      "test": "离开取消未结算回合",
+      "passed": true
+    },
+    {
+      "test": "小游戏手机无横向溢出",
+      "passed": true
+    },
+    {
+      "test": "无页面异常",
+      "passed": true
+    }
+  ],
+  "errors": []
+}
