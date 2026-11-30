@@ -41,6 +41,22 @@ npm --prefix frontend test # 执行算法、异常路径及原型回归测试。
 
 `evidence/`包含真实截图、浏览器检查结果和工具输出。`docs/`包含模板A报告和交付说明。
 
+课程报告：[启思课程设计报告](docs/启思课程设计报告.docx)。报告按模板A保留四章正文、参考文献和两个附录，个人信息与签名留待本人填写。
+
+代码提交：`8c34fa67060d1c40235a1836183ae6cc6c4d204c`。首次合并请求：[第1次项目提交](https://github.com/1683673832-nxw/EduThink-Agent/pull/1)，已合并；这不代表教师已经审核。
+
+## 重新采集浏览器证据
+
+截图脚本需要本机安装微软Edge浏览器和Playwright软件包。在仓库根目录使用以下命令；启动页面后保持该终端运行，在另一个终端执行采集命令。
+
+```powershell
+npm --prefix frontend run dev -- --port 5174 --strictPort # 在证据脚本使用的端口启动应用。
+npm install --no-save --package-lock=false playwright # 安装可选的浏览器核验工具。
+node evidence/capture.cjs # 使用独立浏览器上下文重新采集截图和检查结果。
+```
+
+若使用已经配置的Playwright运行环境，可通过环境变量`PLAYWRIGHT_MODULE`指定模块位置。采集会覆盖本地证据文件。自动测试可用`npm --prefix frontend test`独立复跑，不依赖截图工具。
+
 参考资料：麻省理工学院吉本斯《应用博弈论导论》、斯坦福哲学百科《囚徒困境》。知识条目中保留来源链接。收益数字由本项目设定，不是真实学生或商业数据。
 
 ## 已知限制
