@@ -1,0 +1,13 @@
+
+> eduthink-agent@0.1.0 build
+> vue-tsc --noEmit && vite build
+
+vite v7.3.7 building client environment for production...
+transforming...
+✓ 12 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                  0.38 kB │ gzip:  0.32 kB
+dist/assets/index-DzkRj-4F.css   2.79 kB │ gzip:  1.08 kB
+dist/assets/index-CsLGySs3.js   78.61 kB │ gzip: 31.78 kB
+✓ built in 331ms

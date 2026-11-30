@@ -1,0 +1,15 @@
+
+> eduthink-agent@0.1.0 test
+> vitest run
+
+
+ RUN  v3.2.7 E:/微专业/AI大模型创新案例开发实践/GameTheory-Agent/frontend
+
+ ✓ src/adapters/learning.test.ts (2 tests) 3ms
+ ✓ src/adapters/game.test.ts (10 tests) 4ms
+
+ Test Files  2 passed (2)
+      Tests  12 passed (12)
+   Start at  20:34:37
+   Duration  355ms (transform 32ms, setup 0ms, collect 42ms, tests 7ms, environment 0ms, prepare 200ms)
+
